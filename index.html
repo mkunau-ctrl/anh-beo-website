@@ -11,6 +11,19 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
     
+    <!-- Smooth Scroll (Lenis) -->
+    <script src="https://unpkg.com/lenis@1.0.45/dist/lenis.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const lenis = new Lenis();
+            function raf(time) {
+                lenis.raf(time);
+                requestAnimationFrame(raf);
+            }
+            requestAnimationFrame(raf);
+        });
+    </script>
+    
     <!-- CSS -->
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/style.css">
@@ -39,6 +52,11 @@
                     <li class="header__item"><a href="speisekarte.html" class="header__link">Speisekarte</a></li>
                     <li class="header__item"><a href="ueber-uns.html" class="header__link">Über uns</a></li>
                     <li class="header__item"><a href="kontakt.html" class="header__link">Kontakt</a></li>
+                    <li class="header__item">
+                        <button id="darkModeToggle" class="dark-mode-toggle" aria-label="Farbschema umschalten">
+                            <span class="dark-mode-icon">🌙</span>
+                        </button>
+                    </li>
                 </ul>
             </nav>
         </div>
@@ -69,8 +87,24 @@
             </div>
         </section>
 
+        <!-- Sushi Band (Infinite Ticker) -->
+        <section class="sushi-ticker">
+            <div class="sushi-ticker__track">
+                <div class="sushi-ticker__item"><img src="images/sushi-1.png" alt="Sushi Spezialität"></div>
+                <div class="sushi-ticker__item"><img src="images/sushi-2.png" alt="Sushi Spezialität"></div>
+                <div class="sushi-ticker__item"><img src="images/sushi-3.png" alt="Sushi Spezialität"></div>
+                <div class="sushi-ticker__item"><img src="images/sushi-4.png" alt="Sushi Spezialität"></div>
+                <!-- Duplicate for seamless loop -->
+                <div class="sushi-ticker__item"><img src="images/sushi-1.png" alt="Sushi Spezialität"></div>
+                <div class="sushi-ticker__item"><img src="images/sushi-2.png" alt="Sushi Spezialität"></div>
+                <div class="sushi-ticker__item"><img src="images/sushi-3.png" alt="Sushi Spezialität"></div>
+                <div class="sushi-ticker__item"><img src="images/sushi-4.png" alt="Sushi Spezialität"></div>
+            </div>
+        </section>
+
         <!-- Highlights Section -->
         <section class="section section--highlights">
+
             <div class="container reveal">
                 <h2 class="text-center">Unsere Highlights</h2>
                 <div class="highlights-grid">
@@ -162,8 +196,15 @@
         </div>
     </footer>
 
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/4952616600845" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat auf WhatsApp">
+        <span class="whatsapp-icon">💬</span>
+        <span class="whatsapp-text">Reservieren</span>
+    </a>
+
     <!-- Back to Top Button -->
     <button id="backToTop" class="back-to-top" aria-label="Zurück nach oben">↑</button>
 
 </body>
 </html>
+

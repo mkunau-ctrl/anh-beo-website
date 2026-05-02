@@ -11,6 +11,19 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
     
+    <!-- Smooth Scroll (Lenis) -->
+    <script src="https://unpkg.com/lenis@1.0.45/dist/lenis.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const lenis = new Lenis();
+            function raf(time) {
+                lenis.raf(time);
+                requestAnimationFrame(raf);
+            }
+            requestAnimationFrame(raf);
+        });
+    </script>
+    
     <!-- CSS -->
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/style.css">
@@ -33,6 +46,11 @@
                     <li class="header__item"><a href="speisekarte.html" class="header__link header__link--active">Speisekarte</a></li>
                     <li class="header__item"><a href="ueber-uns.html" class="header__link">Über uns</a></li>
                     <li class="header__item"><a href="kontakt.html" class="header__link">Kontakt</a></li>
+                    <li class="header__item">
+                        <button id="darkModeToggle" class="dark-mode-toggle" aria-label="Farbschema umschalten">
+                            <span class="dark-mode-icon">🌙</span>
+                        </button>
+                    </li>
                 </ul>
             </nav>
         </div>
@@ -46,10 +64,19 @@
                     <p>Alle unsere Gerichte werden frisch für Sie zubereitet. Wir verwenden traditionelle Kräuter und beste Zutaten.</p>
                 </div>
 
+                <!-- Menu Filters -->
+                <div class="menu-filters">
+                    <button class="filter-btn filter-btn--active" data-filter="all">Alle</button>
+                    <button class="filter-btn" data-filter="vorspeisen">Vorspeisen</button>
+                    <button class="filter-btn" data-filter="pho">Original Pho</button>
+                    <button class="filter-btn" data-filter="sushi">Sushi</button>
+                </div>
+
                 <!-- Menu Categories -->
                 <div class="menu-sections">
+
                     <!-- Vorspeisen -->
-                    <div class="menu-group reveal">
+                    <div class="menu-group reveal" data-category="vorspeisen">
                         <h2 class="menu-group__title">Vorspeisen</h2>
                         <div class="menu-items">
                             <div class="menu-item reveal reveal--delay-1">
@@ -77,7 +104,7 @@
                     </div>
 
                     <!-- Pho & Suppen -->
-                    <div class="menu-group reveal">
+                    <div class="menu-group reveal" data-category="pho">
                         <h2 class="menu-group__title">Original Pho</h2>
                         <div class="menu-items">
                             <div class="menu-item reveal reveal--delay-1">
@@ -98,7 +125,7 @@
                     </div>
 
                     <!-- Sushi Highlights -->
-                    <div class="menu-group reveal">
+                    <div class="menu-group reveal" data-category="sushi">
                         <h2 class="menu-group__title">Sushi Highlights</h2>
                         <div class="menu-items">
                             <div class="menu-item reveal reveal--delay-1">
@@ -140,6 +167,12 @@
             <p class="footer__copy">&copy; 2026 Anh Béo Lemgo. Design by Mark Kunau.</p>
         </div>
     </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/4952616600845" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat auf WhatsApp">
+        <span class="whatsapp-icon">💬</span>
+        <span class="whatsapp-text">Reservieren</span>
+    </a>
 
     <!-- Back to Top Button -->
     <button id="backToTop" class="back-to-top" aria-label="Zurück nach oben">↑</button>

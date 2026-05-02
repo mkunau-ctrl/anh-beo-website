@@ -37,3 +37,17 @@
     --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.03);
 }
 
+/* Dark Mode Overrides */
+body.dark-mode {
+    --bg-main: #0a0c0b;
+    --white: #121513;
+    --text-dark: #fcfaf7;
+    --text-muted: #a0acab;
+    --accent-color: #1a1d1b;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --shadow-soft: 0 10px 40px rgba(0, 0, 0, 0.3);
+    --shadow-medium: 0 20px 60px rgba(0, 0, 0, 0.5);
+    --primary-light: #40916c;
+}
+
+

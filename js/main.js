@@ -10,7 +10,29 @@ document.addEventListener('DOMContentLoaded', () => {
         menuToggle.addEventListener('click', () => {
             mainNav.classList.toggle('header__nav--active');
             menuToggle.classList.toggle('header__toggle--active');
+            document.body.classList.toggle('no-scroll');
         });
+    }
+
+    // Dark Mode Toggle
+    const toggleDarkMode = () => {
+        document.body.classList.toggle('dark-mode');
+        const isDark = document.body.classList.contains('dark-mode');
+        localStorage.setItem('darkMode', isDark);
+        updateDarkModeIcon(isDark);
+    };
+
+    const updateDarkModeIcon = (isDark) => {
+        const icon = document.querySelector('.dark-mode-icon');
+        if (icon) icon.innerText = isDark ? '☀️' : '🌙';
+    };
+
+    // Initialize Dark Mode from Local Storage or Time
+    const savedDarkMode = localStorage.getItem('darkMode');
+    const currentHour = new Date().getHours();
+    if (savedDarkMode === 'true' || (savedDarkMode === null && (currentHour >= 18 || currentHour <= 7))) {
+        document.body.classList.add('dark-mode');
+        updateDarkModeIcon(true);
     }
 
 
@@ -126,4 +148,38 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         revealObserver.observe(el);
     });
+
+    // Dark Mode Button Click Listener (if exists)
+    const darkModeBtn = document.getElementById('darkModeToggle');
+    if (darkModeBtn) {
+        darkModeBtn.addEventListener('click', toggleDarkMode);
+    }
+
+    // Menu Filtering Logic
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const menuGroups = document.querySelectorAll('.menu-group');
+
+    if (filterButtons.length > 0) {
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-filter');
+                
+                // Update active button
+                filterButtons.forEach(b => b.classList.remove('filter-btn--active'));
+                btn.classList.add('filter-btn--active');
+
+                // Filter items
+                menuGroups.forEach(group => {
+                    if (filter === 'all' || group.getAttribute('data-category') === filter) {
+                        group.style.display = 'block';
+                        setTimeout(() => group.style.opacity = '1', 10);
+                    } else {
+                        group.style.opacity = '0';
+                        setTimeout(() => group.style.display = 'none', 300);
+                    }
+                });
+            });
+        });
+    }
 });
+

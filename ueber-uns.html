@@ -11,6 +11,19 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
     
+    <!-- Smooth Scroll (Lenis) -->
+    <script src="https://unpkg.com/lenis@1.0.45/dist/lenis.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const lenis = new Lenis();
+            function raf(time) {
+                lenis.raf(time);
+                requestAnimationFrame(raf);
+            }
+            requestAnimationFrame(raf);
+        });
+    </script>
+    
     <!-- CSS -->
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/style.css">
@@ -32,6 +45,11 @@
                     <li class="header__item"><a href="speisekarte.html" class="header__link">Speisekarte</a></li>
                     <li class="header__item"><a href="ueber-uns.html" class="header__link header__link--active">Über uns</a></li>
                     <li class="header__item"><a href="kontakt.html" class="header__link">Kontakt</a></li>
+                    <li class="header__item">
+                        <button id="darkModeToggle" class="dark-mode-toggle" aria-label="Farbschema umschalten">
+                            <span class="dark-mode-icon">🌙</span>
+                        </button>
+                    </li>
                 </ul>
             </nav>
         </div>

@@ -187,6 +187,32 @@
     }
 }
 
+/* --- Dark Mode Toggle --- */
+.dark-mode-toggle {
+    background: var(--accent-color);
+    border: 1px solid var(--border-color);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.dark-mode-toggle:hover {
+    transform: scale(1.1);
+    background: var(--white);
+    box-shadow: var(--shadow-soft);
+}
+
+.dark-mode-icon {
+    line-height: 1;
+}
+
+
 /* --- Custom Cursor --- */
 .custom-cursor {
     width: 20px;
@@ -221,9 +247,49 @@
     box-shadow: var(--shadow-medium);
 }
 
-/* --- Smooth Section Transitions --- */
-section {
-    padding: var(--spacing-xl) 0;
+/* --- Sushi Ticker --- */
+.sushi-ticker {
+    background: var(--white);
+    padding: var(--spacing-md) 0;
+    overflow: hidden;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sushi-ticker__track {
+    display: flex;
+    gap: var(--spacing-lg);
+    width: max-content;
+    animation: scroll 40s linear infinite;
+}
+
+.sushi-ticker__item {
+    width: 250px;
+    height: 180px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-soft);
+}
+
+.sushi-ticker__item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-slow);
+}
+
+.sushi-ticker:hover .sushi-ticker__track {
+    animation-play-state: paused;
+}
+
+.sushi-ticker__item:hover img {
+    transform: scale(1.1);
+}
+
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
 }
 
 /* --- Buttons --- */
@@ -550,4 +616,44 @@ section {
 
 .back-to-top--visible {
     display: flex;
+}
+
+/* --- WhatsApp Float --- */
+.whatsapp-float {
+    position: fixed;
+    bottom: 40px;
+    left: 40px;
+    background: #25d366;
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+    z-index: 1000;
+    transition: var(--transition-fast);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.whatsapp-float:hover {
+    transform: translateY(-5px) scale(1.05);
+    background: #128c7e;
+}
+
+.whatsapp-icon {
+    font-size: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .whatsapp-text {
+        display: none;
+    }
+    .whatsapp-float {
+        padding: 0.8rem;
+        border-radius: 50%;
+        bottom: 20px;
+        left: 20px;
+    }
 }
