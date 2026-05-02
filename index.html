@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Anh Béo Lemgo - Authentische vietnamesische Küche & frisches Sushi im Herzen von Lemgo. Entdecken Sie unsere Pho, Bun Cha und handgerolltes Sushi.">
+    <title>Anh Béo Lemgo | Authentische vietnamesische Küche & Sushi</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- JS -->
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header__container">
+            <a href="index.html" class="header__logo">
+                <span class="logo__text">ANH BÉO</span>
+            </a>
+            
+            <button class="header__toggle" aria-label="Menü öffnen" id="menuToggle">
+                <span class="header__toggle-bar"></span>
+                <span class="header__toggle-bar"></span>
+                <span class="header__toggle-bar"></span>
+            </button>
+
+            <nav class="header__nav" id="mainNav">
+                <ul class="header__list">
+                    <li class="header__item"><a href="index.html" class="header__link header__link--active">Start</a></li>
+                    <li class="header__item"><a href="speisekarte.html" class="header__link">Speisekarte</a></li>
+                    <li class="header__item"><a href="ueber-uns.html" class="header__link">Über uns</a></li>
+                    <li class="header__item"><a href="kontakt.html" class="header__link">Kontakt</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero__container reveal">
+                <div class="hero__content">
+                    <h1 class="hero__title stagger-text">Authentisch Vietnamesisch in Lemgo</h1>
+                    <p class="hero__subtitle">Frische Kräuter, aromatische Gewürze und handgerolltes Sushi – genießen Sie die Vielfalt Vietnams bei uns in der Breiten Straße.</p>
+                    <div class="hero__ctas">
+                        <div class="magnetic-wrap">
+                            <a href="speisekarte.html" class="btn btn--primary">Speisekarte entdecken</a>
+                        </div>
+                        <div class="magnetic-wrap">
+                            <a href="kontakt.html" class="btn btn--outline">Tisch reservieren</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero__image-wrapper img-reveal">
+                    <video autoplay muted loop playsinline class="hero__video">
+                        <source src="https://assets.mixkit.co/videos/preview/mixkit-hand-picking-a-piece-of-sushi-with-chopsticks-4414-large.mp4" type="video/mp4">
+                    </video>
+                    <img src="images/pho.png" alt="Frische Pho Bo Nudelsuppe" class="hero__image" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <!-- Highlights Section -->
+        <section class="section section--highlights">
+            <div class="container reveal">
+                <h2 class="text-center">Unsere Highlights</h2>
+                <div class="highlights-grid">
+                    <div class="card highlight-card reveal reveal--delay-1">
+                        <div class="img-reveal">
+                            <img src="images/summer-rolls.png" alt="Vietnamesische Sommerrollen" class="card__image" loading="lazy">
+                        </div>
+                        <div class="card__content">
+                            <h3>Sommerrollen</h3>
+                            <p>Knackiges Gemüse, frische Kräuter und Garnelen in Reispapier gerollt.</p>
+                        </div>
+                    </div>
+                    <div class="card highlight-card reveal reveal--delay-2">
+                        <div class="img-reveal">
+                            <img src="images/sushi.png" alt="Premium Sushi Auswahl" class="card__image" loading="lazy">
+                        </div>
+                        <div class="card__content">
+                            <h3>Premium Sushi</h3>
+                            <p>Handgerolltes Sushi mit fangfrischem Fisch und feinsten Zutaten.</p>
+                        </div>
+                    </div>
+                    <div class="card highlight-card reveal reveal--delay-3">
+                        <div class="img-reveal">
+                            <img src="images/pho.png" alt="Original Pho Nudelsuppe" class="card__image" loading="lazy">
+                        </div>
+                        <div class="card__content">
+                            <h3>Original Pho</h3>
+                            <p>Unsere traditionelle Nudelsuppe, stundenlang nach Familienrezept gekocht.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Info Section (Öffnungszeiten & Ort) -->
+        <section class="section section--info reveal">
+            <div class="container info-grid">
+                <div class="info-box">
+                    <h3>Öffnungszeiten</h3>
+                    <ul class="info-list">
+                        <li><span>Dienstag - Samstag:</span> <span>12:00 – 15:00 & 17:00 – 21:30</span></li>
+                        <li><span>Sonntag:</span> <span>13:00 – 21:30</span></li>
+                        <li><span>Montag:</span> <span>Ruhetag</span></li>
+                    </ul>
+                </div>
+                
+                <div class="info-box">
+                    <h3>Kontakt direkt</h3>
+                    <div class="contact-card">
+                        <div class="contact-card__item">
+                            <div class="contact-card__icon">📞</div>
+                            <div class="contact-card__info">
+                                <h4>Telefon</h4>
+                                <p>05261 6600845</p>
+                            </div>
+                        </div>
+                        <div class="contact-card__item">
+                            <div class="contact-card__icon">📍</div>
+                            <div class="contact-card__info">
+                                <h4>Adresse</h4>
+                                <p>Breite Straße 55, Lemgo</p>
+                            </div>
+                        </div>
+                        <div class="contact-card__item">
+                            <div class="contact-card__icon">💬</div>
+                            <div class="contact-card__info">
+                                <h4>WhatsApp</h4>
+                                <p>Direkt Chatten</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer__container">
+            <div class="footer__brand">
+                <h3>ANH BÉO</h3>
+                <p>Vietnamese Restaurant & Sushi Bar</p>
+            </div>
+            <div class="footer__links">
+                <a href="impressum.html">Impressum</a>
+                <a href="datenschutz.html">Datenschutz</a>
+            </div>
+            <p class="footer__copy">&copy; 2026 Anh Béo Lemgo. Design by Mark Kunau.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top" aria-label="Zurück nach oben">↑</button>
+
+</body>
+</html>
